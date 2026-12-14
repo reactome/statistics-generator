@@ -63,6 +63,13 @@ summary_data <- neo4j_query(graphdb, cql)
 summary_json <- toJSON(summary_data, pretty = TRUE)
 cat(summary_json, file = summary_stats_out_file)
 
+# The species tree, beside the table it orders, so the website can draw the
+# dendrogram itself rather than show a picture of it.
+tree_out_file <- paste(arguments$output, "species_tree.nwk", sep = "/")
+if (!file.copy(tree_file, tree_out_file, overwrite = TRUE)) {
+  stop(paste("Could not copy the species tree to", tree_out_file))
+}
+
 plot_stats <- plot_stats(stats_data,
                          four_stats_out_file,
                          reaction_stats_out_file,

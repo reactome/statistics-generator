@@ -42,6 +42,7 @@ Options:
 - release_stats.html (if need_html is set as TRUE)
 - release_stats_files (if need_html is set as TRUE. A folder contains required JavaScript libraries)
 - summary_stats.json
+- species_tree.nwk (the species tree the table is ordered by, for the website's dendrogram)
 
 
 

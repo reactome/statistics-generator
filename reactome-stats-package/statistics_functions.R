@@ -44,8 +44,8 @@ plot_stats <- function(stats_data,
 
   #read data file and transform into long format.
   ra_stats <- read.delim(file = stats_data)
-  ra_stats <- ra_stats %>%
-    head(n = 15) %>%
+  ra_stats <- ra_stats |>
+    head(n = 15) |>
     arrange(match(SPECIES, ordered_names)) # match the order of species in table and tree
   write.table(ra_stats, ordered_table_out_file_tsv, quote = FALSE, sep = "\t", row.names = FALSE) # save ordered data as table
 
@@ -60,9 +60,9 @@ plot_stats <- function(stats_data,
     write(file = ordered_table_out_file_html)
 
 
-  ra_stats_long <- ra_stats %>%
-    head(n = 15) %>%
-    pivot_longer(-SPECIES, names_to = "feature", values_to = "counts") %>%
+  ra_stats_long <- ra_stats |>
+    head(n = 15) |>
+    pivot_longer(-SPECIES, names_to = "feature", values_to = "counts") |>
     inner_join(name_key, by = "SPECIES")
 
   title_str <- paste0("Reactome Version ", release_version, ", Panther, ", release_date)
@@ -74,8 +74,8 @@ plot_stats <- function(stats_data,
                                  levels = c("PATHWAYS", "REACTIONS", "COMPLEXES", "PROTEINS", "ISOFORMS"))
 
   # plot all four features along with tree
-  ra_stats_long <- ra_stats_long %>% mutate(tooltip = paste(full_name, "\n", counts, feature)) # nolint[object_usage_linter]
-  bar_plot <- ra_stats_long %>% ggplot(aes(x = full_name, y = counts, fill = feature, # nolint[object_usage_linter]
+  ra_stats_long <- ra_stats_long |> mutate(tooltip = paste(full_name, "\n", counts, feature)) # nolint[object_usage_linter]
+  bar_plot <- ra_stats_long |> ggplot(aes(x = full_name, y = counts, fill = feature, # nolint[object_usage_linter]
                                           tooltip = tooltip, # nolint[object_usage_linter]
                                           data_id = feature)) + # nolint[object_usage_linter]
     geom_bar_interactive(stat = "identity", position = "dodge", color = "#00000022",
@@ -107,10 +107,10 @@ plot_stats <- function(stats_data,
   ggsave(combined_plot, file = paste0(four_stats_out_file, ".png"), width = 14, height = 8, dpi = 300)
 
   # plot "reactions" counts along with tree, normalized to counts in H. sapiens.
-  ra_stats_rxns <- ra_stats %>% mutate(pct_rxns = 100 * REACTIONS / max(REACTIONS)) # nolint[object_usage_linter]
+  ra_stats_rxns <- ra_stats |> mutate(pct_rxns = 100 * REACTIONS / max(REACTIONS)) # nolint[object_usage_linter]
   ra_stats_rxns$SPECIES <- factor(ra_stats_rxns$SPECIES,
                                  levels = ordered_names)
-  rxn_plot <- ra_stats_rxns %>% ggplot(aes(x = SPECIES, y = pct_rxns)) + # nolint[object_usage_linter]
+  rxn_plot <- ra_stats_rxns |> ggplot(aes(x = SPECIES, y = pct_rxns)) + # nolint[object_usage_linter]
     geom_bar(aes(color = ifelse(SPECIES == "Homo sapiens", "highlight", "default")),
              stat = "identity", fill = "#006782", width = 0.7, linewidth = 0.5) +
     scale_color_manual(values = c(highlight = "black", default = "gray")) +
