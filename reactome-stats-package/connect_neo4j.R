@@ -4,5 +4,5 @@ connect_neo4j <- function(arguments) {
     uid = ifelse(!is.null(arguments$user), arguments$user, ""),
     pwd = ifelse(!is.null(arguments$password), arguments$password, "")
   )
-  return(graphdb)
+  graphdb
 }
