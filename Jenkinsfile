@@ -47,8 +47,8 @@ pipeline {
                     
                     sh "sudo rm output/ -rf"
                     sh "mkdir -p output"
-                    withCredentials([usernamePassword(credentialsId: 'neo4jUsernamePassword', passwordVariable: 'pass', usernameVariable: 'user')]){
-                        sh "docker run -v \$(pwd)/output:/output --net=host --name ${CONT_NAME} ${ECR_URL}:latest /bin/bash -c \'Rscript run.R --user=$user --password=$pass \"${releaseMonth} ${releaseYear}\"\'"
+                    withCredentials([usernamePassword(credentialsId: 'neo4jUsernamePassword', passwordVariable: 'neo4jPass', usernameVariable: 'neo4jUser')]){
+                        sh "docker run -v \$(pwd)/output:/output -e neo4jUser -e neo4jPass --net=host --name ${CONT_NAME} ${ECR_URL}:latest /bin/bash -c \'Rscript run.R --user=\"\$neo4jUser\" --password=\"\$neo4jPass\" \"${releaseMonth} ${releaseYear}\"\'"
                     }
                 }
             }
