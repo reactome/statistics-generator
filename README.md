@@ -8,7 +8,9 @@ Cypher queries are used to generate stats files. This file is used for the R scr
 
 run.R is used to generate the plot for the release stats. To use this script, install R first. It is supposed to work with the latest version of R. But using **R 4.2** is recommended to avoid any incompatibility headache with used libraries. 
 
-To run this script, the tree file, species_tree.nwk, is needed. This tree file was generated using [TimeTree](http://timetree.org "timetree") and displayed on the linear timescale for distances between species.
+To run this script, the tree file, species_tree.nwk, is needed. It holds only the branching order of the species (the chart draws it without branch lengths), written by hand from the current consensus on eukaryote relationships rather than taken from TimeTree, whose tree paired *Dictyostelium* with *Plasmodium*. *Dictyostelium* (Amoebozoa) groups with the animals and fungi (together, Amorphea), and *Plasmodium* (Alveolata, in SAR) is the outgroup to all of them (Burki et al. 2020, *Trends in Ecology & Evolution* 35:43–55; Adl et al. 2019, *Journal of Eukaryotic Microbiology* 66:4–119). The vertebrate and invertebrate groupings follow NCBI Taxonomy.
+
+`tests/check_species_tree.R` checks that the tree holds the 15 species and that each of these groups is one branch; CI runs it. A species added to the release needs a place in the tree and in that check.
 
 To run this script, provide the following parameter in a script as follows:
 
@@ -69,3 +71,7 @@ docker run -v $(pwd)/output:/output --net=host  reactome/statistics-generator:1.
 setting "net" equal to "host" will make it so that the statistics-generator has access to the noe4j running on the host.
 
 This repo is being continuously integrated using Jenkins using the Jenkinsfile-ci and the statistics-generator image is stored in ECR.
+
+## Changing what the generator publishes
+
+Changes go through [Spec Kit](https://github.com/github/spec-kit): `/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, then implementation. Specs live in [`specs/`](specs/), and the principles in [`.specify/memory/constitution.md`](.specify/memory/constitution.md). [`specs/001-species-statistics-for-inference`](specs/001-species-statistics-for-inference/spec.md) defines the inferred and curated reaction counts and the species tree, with the reasons for each rule.

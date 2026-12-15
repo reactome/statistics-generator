@@ -52,7 +52,8 @@ plot_stats <- function(stats_data,
   ra_stats |>
     gt() |>
     cols_align(align = "right", columns = SPECIES) |>
-    cols_label(SPECIES = "Species", PROTEINS = "Proteins", ISOFORMS = "Isoforms", COMPLEXES = "Complexes", REACTIONS = "Reactions", PATHWAYS = "Pathways") |>
+    cols_label(SPECIES = "Species", PROTEINS = "Proteins", ISOFORMS = "Isoforms", COMPLEXES = "Complexes", REACTIONS = "Reactions", PATHWAYS = "Pathways",
+               INFERRED_REACTIONS = "Inferred reactions", CURATED_REACTIONS = "Curated reactions") |>
     fmt_number(decimals = 0, use_seps = TRUE) |>
     tab_style(style = cell_text(weight = "bold"), locations = cells_column_labels()) |>
     tab_style(style = cell_text(style = "italic"), locations = cells_body(columns = SPECIES)) |>
@@ -62,6 +63,7 @@ plot_stats <- function(stats_data,
 
   ra_stats_long <- ra_stats |>
     head(n = 15) |>
+    select(SPECIES, PATHWAYS, REACTIONS, COMPLEXES, PROTEINS, ISOFORMS) |> # nolint[object_usage_linter] the five features drawn
     pivot_longer(-SPECIES, names_to = "feature", values_to = "counts") |>
     inner_join(name_key, by = "SPECIES")
 
