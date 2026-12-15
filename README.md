@@ -8,7 +8,9 @@ Cypher queries are used to generate stats files. This file is used for the R scr
 
 run.R is used to generate the plot for the release stats. To use this script, install R first. It is supposed to work with the latest version of R. But using **R 4.2** is recommended to avoid any incompatibility headache with used libraries. 
 
-To run this script, the tree file, species_tree.nwk, is needed. This tree file was generated using [TimeTree](http://timetree.org "timetree") and displayed on the linear timescale for distances between species.
+To run this script, the tree file, species_tree.nwk, is needed. It holds only the branching order of the species (the chart draws it without branch lengths), written by hand from the current consensus on eukaryote relationships rather than taken from TimeTree, whose tree paired *Dictyostelium* with *Plasmodium*. *Dictyostelium* (Amoebozoa) groups with the animals and fungi (together, Amorphea), and *Plasmodium* (Alveolata, in SAR) is the outgroup to all of them (Burki et al. 2020, *Trends in Ecology & Evolution* 35:43–55; Adl et al. 2019, *Journal of Eukaryotic Microbiology* 66:4–119). The vertebrate and invertebrate groupings follow NCBI Taxonomy.
+
+`tests/check_species_tree.R` checks that the tree holds the 15 species and that each of these groups is one branch; CI runs it. A species added to the release needs a place in the tree and in that check.
 
 To run this script, provide the following parameter in a script as follows:
 

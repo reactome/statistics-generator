@@ -14,7 +14,13 @@ WITH
     raw_protein_count,
     protein_count,
     isoform_count,
-    COUNT(rle) AS reaction_count
+    COUNT(rle) AS reaction_count,
+    SUM(CASE WHEN rle.isInferred THEN 1 ELSE 0 END) AS inferred_reaction_count,
+    // Curated for this species: its own reactions, not inferred. A reaction
+    // led by another species that lists this one (a human reaction with a
+    // mouse protein, say) is not this species' curation.
+    SUM(CASE WHEN NOT coalesce(rle.isInferred, false) AND rle.speciesName = species.displayName
+        THEN 1 ELSE 0 END) AS curated_reaction_count
 MATCH (species:Species)<-[:species]-(pathway:Pathway)
 WITH
     species,
@@ -22,6 +28,8 @@ WITH
     protein_count,
     isoform_count,
     reaction_count,
+    inferred_reaction_count,
+    curated_reaction_count,
     COUNT(pathway) AS pathway_count
 MATCH (species:Species)<-[:species]-(complex:Complex)
 WITH 
@@ -30,6 +38,8 @@ WITH
     protein_count,
     isoform_count,
     reaction_count,
+    inferred_reaction_count,
+    curated_reaction_count,
     pathway_count,
     COUNT(complex) AS complex_count
 RETURN 
@@ -38,5 +48,7 @@ RETURN
     isoform_count AS ISOFORMS,
     complex_count AS COMPLEXES,
     reaction_count AS REACTIONS,
-    pathway_count AS PATHWAYS
+    pathway_count AS PATHWAYS,
+    inferred_reaction_count AS INFERRED_REACTIONS,
+    curated_reaction_count AS CURATED_REACTIONS
 ORDER BY REACTIONS DESC

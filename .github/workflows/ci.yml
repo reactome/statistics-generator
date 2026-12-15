@@ -45,6 +45,14 @@ jobs:
               env:
                 LINTR_ERROR_ON_LINT: true
 
+            - run: lintr::lint("tests/check_species_tree.R")
+              shell: Rscript {0}
+              env:
+                LINTR_ERROR_ON_LINT: true
+
+            - name: The species tree keeps the groups every source agrees on
+              run: Rscript tests/check_species_tree.R
+
     docker-build:
         runs-on: ubuntu-latest
         steps:
