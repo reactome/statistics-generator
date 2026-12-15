@@ -63,6 +63,7 @@ plot_stats <- function(stats_data,
 
   ra_stats_long <- ra_stats |>
     head(n = 15) |>
+    select(SPECIES, PATHWAYS, REACTIONS, COMPLEXES, PROTEINS, ISOFORMS) |> # the five features drawn
     pivot_longer(-SPECIES, names_to = "feature", values_to = "counts") |>
     inner_join(name_key, by = "SPECIES")
 
