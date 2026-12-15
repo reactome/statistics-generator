@@ -46,6 +46,11 @@ the last two columns. Grouping per reaction before aggregating keeps the counts
 from multiplying: one reaction with several `inferredTo` targets is still one
 row.
 
+The query file carries no comments: the R driver sends each query as one
+line, so a `//` comment would swallow the rest of the query (the first release
+99 run failed on exactly that). The reasons live in the spec; CI refuses `//`
+in a query file.
+
 ### R (`statistics_functions.R`)
 
 The gt table labels the two columns. The bar plot selects `SPECIES` and the
