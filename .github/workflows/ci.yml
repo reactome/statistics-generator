@@ -65,6 +65,9 @@ jobs:
             - name: The species tree keeps the groups every source agrees on
               run: Rscript tests/check_species_tree.R
 
+            - name: The queries hold no comments (run.R sends each as one line, where // would end it)
+              run: "! grep -n '//' reactome-stats-package/cypher_queries/*.cyp"
+
     docker-build:
         runs-on: ubuntu-latest
         steps:

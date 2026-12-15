@@ -35,6 +35,8 @@ something is counted, or a change to the species tree. The specs live in
 - **CI runs `lintr` with errors on.** A line naming data columns needs
   `# nolint[object_usage_linter]`, as the existing ones have.
 - **`.github/workflows/ci.yml` uses CRLF line endings.** Keep them.
+- **No comments in `cypher_queries/*.cyp`.** The R driver sends a query as one
+  line, so a `//` comment ends the query there. CI refuses them.
 
 ## This repository is public
 
