@@ -71,3 +71,7 @@ docker run -v $(pwd)/output:/output --net=host  reactome/statistics-generator:1.
 setting "net" equal to "host" will make it so that the statistics-generator has access to the noe4j running on the host.
 
 This repo is being continuously integrated using Jenkins using the Jenkinsfile-ci and the statistics-generator image is stored in ECR.
+
+## Changing what the generator publishes
+
+Changes go through [Spec Kit](https://github.com/github/spec-kit): `/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, then implementation. Specs live in [`specs/`](specs/), and the principles in [`.specify/memory/constitution.md`](.specify/memory/constitution.md). [`specs/001-species-statistics-for-inference`](specs/001-species-statistics-for-inference/spec.md) defines the inferred and curated reaction counts and the species tree, with the reasons for each rule.
